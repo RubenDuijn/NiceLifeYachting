@@ -1,0 +1,22 @@
+.DS_Store
+Thumbs.db
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*.log
+node_modules/
+coverage/
+
+# Keep unreviewed visual assets local; explicitly allow only project artwork.
+/images/*
+!/images/branding/
+!/images/calendar/
+/images/branding/*
+!/images/branding/favicon.svg
+/images/calendar/*
+!/images/calendar/boat-show.svg
+!/images/calendar/ocean-racing.svg

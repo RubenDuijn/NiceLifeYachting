@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://nicelifeyachting.com/sitemap.xml
