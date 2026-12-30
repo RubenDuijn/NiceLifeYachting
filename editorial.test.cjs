@@ -54,6 +54,35 @@ test("all pages share a text-only header identity and a single footer image disc
   }
 });
 
+test("homepage sharing metadata uses the existing hero over HTTPS with a large-image card", () => {
+  const html = read("index.html");
+  const head = html.match(/<head>[\s\S]*?<\/head>/)[0];
+  const tags = [...head.matchAll(/<meta (?:property|name)="([^"]+)" content="([^"]*)">/g)];
+  const metadata = new Map(tags.map(([, key, value]) => [key, value]));
+  for (const key of ["og:image", "og:title", "og:description", "og:url", "twitter:card", "twitter:title", "twitter:description", "twitter:image"]) {
+    assert.equal(tags.filter(([, name]) => name === key).length, 1, `${key} appears once in static HTML`);
+    assert.ok(metadata.get(key).trim(), `${key} is populated`);
+  }
+  const canonical = head.match(/<link rel="canonical" href="([^"]+)">/)[1];
+  assert.equal(metadata.get("og:url"), canonical);
+  const image = new URL(metadata.get("og:image"));
+  assert.equal(image.protocol, "https:");
+  assert.equal(image.origin, new URL(canonical).origin);
+  const hero = html.match(/id="image-hero"[\s\S]*?<img\b[^>]*>/)[0];
+  const heroSource = hero.match(/\bsrc="([^"]+)"/)[1];
+  assert.equal(image.href, new URL(heroSource, canonical).href);
+  assert.ok(fs.existsSync(path.join(__dirname, heroSource)));
+  assert.equal(metadata.get("og:image:width"), hero.match(/\bwidth="(\d+)"/)[1]);
+  assert.equal(metadata.get("og:image:height"), hero.match(/\bheight="(\d+)"/)[1]);
+  assert.equal(metadata.get("og:image:alt"), hero.match(/\balt="([^"]+)"/)[1]);
+  assert.equal(metadata.get("og:image:secure_url"), image.href);
+  assert.equal(metadata.get("og:image:type"), "image/jpeg");
+  assert.equal(metadata.get("twitter:card"), "summary_large_image");
+  for (const field of ["title", "description", "image", "image:alt"]) {
+    assert.equal(metadata.get(`twitter:${field}`), metadata.get(`og:${field}`));
+  }
+});
+
 test("industry notes expose original publication dates and primary source links", () => {
   const html = read("en/discover/index.html");
   const notes = [...html.matchAll(/<article class="editorial-brief news-note"[^>]*>[\s\S]*?<\/article>/g)];

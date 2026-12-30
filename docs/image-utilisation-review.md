@@ -100,8 +100,8 @@ These are not rejected. All remain available at original quality.
   message. No catamaran image or listing is invented.
 - Introduction, acquisition invitation, contact, footer and article title
   banners: intentional typography/brand backgrounds, not unfilled image slots.
-- Social sharing: no dedicated image metadata is configured; image publication
-  remains outside this local-only task.
+- Social sharing: homepage metadata now reuses the existing Sail Black hero at
+  its original 1344 × 756 dimensions; no separate image was created.
 
 There are no remaining visible SVG image placeholders. Existing fallback
 gradients remain beneath loaded images for resilience, not as substitutes for
@@ -295,7 +295,8 @@ generate more images now.
 
 ### 3. Dedicated social-sharing composition — medium, optional
 
-- **Location:** Future Open Graph metadata; no `og:image` is currently specified.
+- **Location:** Optional future dedicated social crop; current Open Graph and
+  Twitter metadata reuse the existing Sail Black hero.
 - **Needed:** A crop-safe NLY brand composition at 1200 × 630. First try a crop
   of an existing approved image; new generation is not necessary.
 - **Format:** Landscape; 1.91:1.
