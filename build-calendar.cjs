@@ -3,6 +3,7 @@ const path = require("node:path");
 
 const root = __dirname;
 const events = JSON.parse(fs.readFileSync(path.join(root, "calendar-events.json"), "utf8"));
+const imageSlots = JSON.parse(fs.readFileSync(path.join(root, "calendar-image-slots.json"), "utf8"));
 const pagePath = path.join(root, "calendar.html");
 const page = fs.readFileSync(pagePath, "utf8");
 const startMarker = "<!-- CALENDAR EVENTS START -->";
@@ -25,7 +26,29 @@ function displayDate(value) {
     .format(new Date(`${value}T00:00:00Z`));
 }
 
+function validRasterImage(image, sourcePattern) {
+  return image && typeof image === "object" && typeof image.src === "string" &&
+    sourcePattern.test(image.src) && fs.existsSync(path.join(root, image.src)) &&
+    typeof image.alt === "string" && image.alt.trim() &&
+    typeof image.caption === "string" && image.caption.trim();
+}
+
 if (!Array.isArray(events)) throw new Error("Calendar data must be an array.");
+const imageCategories = ["boat-shows", "ocean-racing", "regattas", "yacht-launches"];
+if (!imageSlots || Array.isArray(imageSlots) || typeof imageSlots !== "object" ||
+  Object.keys(imageSlots).length !== imageCategories.length) {
+  throw new Error("Calendar image slots must define exactly four illustration categories.");
+}
+for (const category of imageCategories) {
+  const slot = imageSlots[category];
+  if (!slot || typeof slot.src !== "string" ||
+    !/^images\/calendar\/[a-zA-Z0-9_-]+\.(svg|jpg|jpeg|png|webp)$/.test(slot.src) ||
+    !fs.existsSync(path.join(root, slot.src)) ||
+    typeof slot.alt !== "string" || typeof slot.caption !== "string" ||
+    (!slot.src.endsWith(".svg") && (!slot.alt.trim() || !slot.caption.trim()))) {
+    throw new Error(`Invalid calendar illustration slot: ${category}. Raster illustrations need alt text and a disclosure caption.`);
+  }
+}
 if (page.split(startMarker).length !== 2 || page.split(endMarker).length !== 2 || page.indexOf(startMarker) > page.indexOf(endMarker)) {
   throw new Error("Calendar page must contain one correctly ordered pair of event markers.");
 }
@@ -37,16 +60,20 @@ for (const event of events) {
   if (!isDate(event.start) || (event.end !== null && (!isDate(event.end) || event.end < event.start))) throw new Error(`Invalid event dates: ${event.id}`);
   if (!isDate(event.verifiedAt) || !["confirmed", "provisional"].includes(event.dateConfidence)) throw new Error(`Invalid verification details: ${event.id}`);
   if (!event.name || !event.description || !event.location) throw new Error(`Missing event content: ${event.id}`);
+  if (event.illustrationCategory !== undefined && !imageCategories.includes(event.illustrationCategory)) {
+    throw new Error(`Invalid illustration category: ${event.id}`);
+  }
   new Intl.DateTimeFormat("en", { timeZone: event.timeZone });
   const official = new URL(event.officialUrl);
   if (official.protocol !== "https:" || official.username || official.password) throw new Error(`Invalid official URL: ${event.id}`);
   if (event.image !== undefined &&
-    (!event.image || typeof event.image !== "object" ||
-      !/^images\/calendar\/[a-zA-Z0-9_-]+\.(jpg|jpeg|png|webp)$/.test(event.image.src) ||
-      !fs.existsSync(path.join(root, event.image.src)) ||
-      typeof event.image.alt !== "string" || !event.image.alt.trim() ||
-      typeof event.image.caption !== "string" || !event.image.caption.trim())) {
+    !validRasterImage(event.image, /^images\/calendar\/[a-zA-Z0-9_-]+\.(jpg|jpeg|png|webp)$/)) {
     throw new Error(`Invalid event image, alt text or caption: ${event.id}`);
+  }
+  if (event.illustration !== undefined &&
+    (!validRasterImage(event.illustration, /^images\/(?:hero|yachts|destinations|lifestyle|details|interiors|calendar)\/nly-[a-z0-9-]+\.(jpg|jpeg|png|webp)$/) ||
+      !event.illustration.caption.includes("AI-generated"))) {
+    throw new Error(`Invalid generic illustration, alt text or AI disclosure: ${event.id}`);
   }
   if (!Array.isArray(event.relatedArticles) || event.relatedArticles.some((article) =>
     !article.title || !/^(?:en\/discover\/)[a-z0-9/-]+\.html$/.test(article.url) || !fs.existsSync(path.join(root, article.url)))) {
@@ -64,12 +91,15 @@ const cards = [...events].sort((a, b) => a.start.localeCompare(b.start) || a.nam
   const related = event.relatedArticles.length
     ? `<p class="event-related">Related: ${event.relatedArticles.map((article) => `<a href="${escape(article.url)}">${escape(article.title)}</a>`).join(" · ")}</p>`
     : "";
-  const visual = event.image ? event.image.src : `images/calendar/${event.category === "shows" ? "boat-show.svg" : "ocean-racing.svg"}`;
-  const caption = event.image ? `<p class="event-verification">${escape(event.image.caption)}</p>` : "";
+  const illustrationCategory = event.illustrationCategory || (event.category === "shows" ? "boat-shows" : "ocean-racing");
+  const image = event.image || event.illustration || imageSlots[illustrationCategory];
+  const visual = image.src;
+  const caption = image.caption ? `<p class="event-verification">${escape(image.caption)}</p>` : "";
   const enquiry = `index.html?${new URLSearchParams({ subject: "Editorial or event enquiry", reference: event.name })}#contact`;
   return `        <article class="event-card" id="${escape(event.id)}" data-category="${escape(event.category)}" data-region="${escape(event.region)}" data-start="${escape(event.start)}" data-end="${escape(event.end || "")}" data-time-zone="${escape(event.timeZone)}" data-verified="${escape(event.verifiedAt)}">
-          <div class="event-visual"><img src="${escape(visual)}" alt="${escape(event.image ? event.image.alt : "")}" loading="lazy" width="640" height="360"><span>${escape(categoryLabels[event.category])}</span></div>
+          <div class="event-visual"><img src="${escape(visual)}" alt="${escape(image.alt)}" loading="lazy" decoding="async" width="640" height="360"></div>
           <div class="event-content">
+            <p class="event-category">${escape(categoryLabels[event.category])}</p>
             <p class="event-date">${dates}</p>
             <p class="event-duration">${escape(duration)} · ${event.dateConfidence === "confirmed" ? "Date confirmed when checked" : "Provisional — reconfirm with organiser"}</p>
             <h3>${escape(event.name)}</h3>

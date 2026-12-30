@@ -1,0 +1,22 @@
+{
+  "boat-shows": {
+    "src": "images/calendar/nly-calendar-boat-shows.jpeg",
+    "alt": "AI-generated illustration of sailing and motor yachts at a waterfront exhibition",
+    "caption": "AI-generated generic boat-show illustration, not a photograph of this event or its venue."
+  },
+  "ocean-racing": {
+    "src": "images/calendar/nly-calendar-ocean-racing.jpeg",
+    "alt": "AI-generated illustration of a sailing yacht and crew moving through offshore spray",
+    "caption": "AI-generated generic offshore-sailing illustration, not this race, an actual competitor or a safety reference."
+  },
+  "regattas": {
+    "src": "images/calendar/nly-calendar-regattas.jpeg",
+    "alt": "AI-generated illustration of a fleet of sailing yachts in coastal waters",
+    "caption": "AI-generated generic regatta illustration, not this event, actual competitors or a verified location."
+  },
+  "yacht-launches": {
+    "src": "images/calendar/boat-show.svg",
+    "alt": "",
+    "caption": ""
+  }
+}

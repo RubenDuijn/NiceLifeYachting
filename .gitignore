@@ -11,7 +11,7 @@ Thumbs.db
 node_modules/
 coverage/
 
-# Keep unreviewed visual assets local; explicitly allow only project artwork.
+# Keep visual assets local unless explicitly included in the approved launch.
 /images/*
 !/images/branding/
 !/images/calendar/
@@ -20,3 +20,38 @@ coverage/
 /images/calendar/*
 !/images/calendar/boat-show.svg
 !/images/calendar/ocean-racing.svg
+
+# Approved, used launch images. Unused originals and backups remain ignored.
+!/images/hero/
+/images/hero/*
+!/images/hero/nly-hero-sail-black.jpg
+!/images/hero/nly-hero-motor-blue.jpg
+!/images/hero/nly-hero-motor-white.jpg
+!/images/hero/nly-sailing-yacht-golden-hour.jpeg
+!/images/yachts/
+/images/yachts/*
+!/images/yachts/nly-black-sailing-yacht-at-sea.jpeg
+!/images/yachts/nly-dark-sailed-yacht-at-sea.jpeg
+!/images/yachts/nly-offshore-sailing-crew-heavy-weather.jpeg
+!/images/yachts/nly-offshore-sailing-yacht-spray.jpeg
+!/images/yachts/nly-white-motor-yacht-coastal-bay.jpeg
+!/images/yachts/nly-white-sailed-yacht-underway.jpeg
+!/images/destinations/
+/images/destinations/*
+!/images/destinations/nly-mediterranean-marina-waterfront.jpeg
+!/images/destinations/nly-mediterranean-sailing-yacht.jpeg
+!/images/destinations/nly-sailing-yacht-turquoise-bay.jpeg
+!/images/details/
+/images/details/*
+!/images/details/nly-yacht-helm-navigation-detail.jpeg
+!/images/interiors/
+/images/interiors/*
+!/images/interiors/nly-yacht-salon-sea-view.jpeg
+!/images/interiors/nly-yacht-salon-wide.jpeg
+!/images/lifestyle/
+/images/lifestyle/*
+!/images/lifestyle/nly-couple-sailing-cockpit.jpeg
+!/images/lifestyle/nly-yachting-dinner-at-sea.jpeg
+!/images/calendar/nly-calendar-boat-shows.jpeg
+!/images/calendar/nly-calendar-ocean-racing.jpeg
+!/images/calendar/nly-calendar-regattas.jpeg

@@ -16,6 +16,11 @@
   },
   {
     "id": "sydney-hobart-2026",
+    "illustration": {
+      "src": "images/yachts/nly-offshore-sailing-crew-heavy-weather.jpeg",
+      "alt": "AI-generated illustration of an offshore sailing crew in rough seas",
+      "caption": "AI-generated generic offshore illustration, not this race, its competitors, a verified location or a safety reference."
+    },
     "name": "Rolex Sydney Hobart Yacht Race",
     "category": "racing",
     "start": "2026-12-26",
@@ -61,6 +66,11 @@
   },
   {
     "id": "miami-2027",
+    "illustration": {
+      "src": "images/yachts/nly-white-motor-yacht-coastal-bay.jpeg",
+      "alt": "AI-generated illustration of a motor yacht in a coastal bay",
+      "caption": "AI-generated generic motor-yacht illustration, not this show, an exhibited yacht or its actual location."
+    },
     "name": "Miami International Boat Show",
     "category": "shows",
     "start": "2027-02-10",
@@ -91,6 +101,11 @@
   },
   {
     "id": "singapore-2027",
+    "illustration": {
+      "src": "images/destinations/nly-mediterranean-marina-waterfront.jpeg",
+      "alt": "AI-generated illustration of a Mediterranean-style marina and waterfront",
+      "caption": "AI-generated generic marina illustration, not Singapore, this festival, its visitors or its venue."
+    },
     "name": "Singapore Yachting Festival",
     "category": "shows",
     "start": "2027-04-22",
@@ -121,6 +136,11 @@
   },
   {
     "id": "venice-2027",
+    "illustration": {
+      "src": "images/interiors/nly-yacht-salon-sea-view.jpeg",
+      "alt": "AI-generated illustration of a yacht salon with sea views",
+      "caption": "AI-generated generic yacht-design illustration, not an exhibited yacht, this show or its venue."
+    },
     "name": "Venice Boat Show",
     "category": "shows",
     "start": "2027-05-26",
@@ -136,6 +156,11 @@
   },
   {
     "id": "vilamoura-2027",
+    "illustration": {
+      "src": "images/destinations/nly-mediterranean-marina-waterfront.jpeg",
+      "alt": "AI-generated illustration of a Mediterranean-style marina and waterfront",
+      "caption": "AI-generated generic marina illustration, not Vilamoura, this show, its visitors or its venue."
+    },
     "name": "Marina de Vilamoura International Boat Show",
     "category": "shows",
     "start": "2027-06-05",
@@ -153,6 +178,7 @@
     "id": "admirals-cup-2027",
     "name": "Admiral’s Cup",
     "category": "racing",
+    "illustrationCategory": "regattas",
     "start": "2027-07-13",
     "end": "2027-07-28",
     "timeZone": "Europe/London",
@@ -166,6 +192,11 @@
   },
   {
     "id": "fastnet-2027",
+    "illustration": {
+      "src": "images/yachts/nly-offshore-sailing-yacht-spray.jpeg",
+      "alt": "AI-generated illustration of a sailing yacht moving through offshore spray",
+      "caption": "AI-generated generic offshore illustration, not this race, its competitors, a verified location or a safety reference."
+    },
     "name": "Rolex Fastnet Race",
     "category": "racing",
     "start": "2027-07-24",
@@ -196,6 +227,11 @@
   },
   {
     "id": "southampton-2027",
+    "illustration": {
+      "src": "images/hero/nly-hero-motor-white.jpg",
+      "alt": "AI-generated illustration of a white motor yacht with NLY branding",
+      "caption": "AI-generated generic motor-yacht illustration, not this show, an exhibited yacht or its actual location."
+    },
     "name": "Southampton International Boat Show",
     "category": "shows",
     "start": "2027-09-18",
@@ -226,6 +262,11 @@
   },
   {
     "id": "genoa-2027",
+    "illustration": {
+      "src": "images/destinations/nly-mediterranean-sailing-yacht.jpeg",
+      "alt": "AI-generated illustration of a cruising sailing yacht on blue water",
+      "caption": "AI-generated generic sailing-yacht illustration, not this show, an exhibited yacht or its actual location."
+    },
     "name": "Genoa International Boat Show",
     "category": "shows",
     "start": "2027-09-30",
@@ -271,6 +312,11 @@
   },
   {
     "id": "metstrade-2027",
+    "illustration": {
+      "src": "images/details/nly-yacht-helm-navigation-detail.jpeg",
+      "alt": "AI-generated illustrative detail of a yacht helm and navigation instruments",
+      "caption": "AI-generated generic equipment illustration, not this trade show, an actual product exhibit or a technical reference."
+    },
     "name": "METSTRADE Amsterdam",
     "category": "shows",
     "start": "2027-11-16",
@@ -286,6 +332,11 @@
   },
   {
     "id": "vendee-globe-2028",
+    "illustration": {
+      "src": "images/yachts/nly-dark-sailed-yacht-at-sea.jpeg",
+      "alt": "AI-generated illustration of a dark-sailed yacht on open water",
+      "caption": "AI-generated generic sailing illustration, not the solo Vendée Globe, its competitors, a verified location or a safety reference."
+    },
     "name": "Vendée Globe",
     "category": "racing",
     "start": "2028-11-12",

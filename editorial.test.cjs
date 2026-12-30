@@ -1,0 +1,54 @@
+const test = require("node:test");
+const assert = require("node:assert/strict");
+const fs = require("node:fs");
+const path = require("node:path");
+const vm = require("node:vm");
+
+const pages = ["index.html", "calendar.html", "en/discover/index.html", "en/discover/boot-dusseldorf-2027.html", "en/discover/ocean-race-alicante-2027.html"];
+const read = (file) => fs.readFileSync(path.join(__dirname, file), "utf8");
+
+test("page navigation, editorial topic links and local resources resolve", () => {
+  for (const file of pages) {
+    const html = read(file);
+    for (const match of html.matchAll(/\b(?:href|src)="([^"]+)"/g)) {
+      const url = new URL(match[1].replaceAll("&amp;", "&"), `http://localhost/${file}`);
+      if (url.origin !== "http://localhost") continue;
+      const target = decodeURIComponent(url.pathname.slice(1)) || "index.html";
+      assert.ok(fs.existsSync(path.join(__dirname, target)), `${file}: missing local target ${match[1]}`);
+      if (url.hash && target.endsWith(".html")) {
+        const id = decodeURIComponent(url.hash.slice(1));
+        assert.ok(read(target).includes(`id="${id}"`), `${file}: missing fragment ${match[1]}`);
+      }
+    }
+  }
+});
+
+test("approved contact email is visible statically on all pages while the form stays disabled", () => {
+  const config = vm.runInNewContext(read("config.js") + "\nsiteConfig");
+  for (const file of pages) {
+    const footer = read(file).match(/<footer\b[\s\S]*?<\/footer>/)[0];
+    assert.ok(footer.includes(`href="mailto:${config.contactEmail}"`), `${file}: footer email must work without JavaScript`);
+    assert.ok(footer.includes(`>${config.contactEmail}</a>`), `${file}: footer email must be visible`);
+  }
+  const homepage = read("index.html");
+  const contact = homepage.match(/<p class="contact-email"[^>]*>[\s\S]*?<\/p>/)[0];
+  assert.ok(!contact.includes("hidden"));
+  assert.ok(contact.includes(`href="mailto:${config.contactEmail}"`));
+  assert.equal(config.formspreeFormId, "");
+  assert.match(homepage, /<button[^>]*type="submit"[^>]*disabled/);
+  assert.match(homepage, /The enquiry form is not yet available/);
+});
+
+test("industry notes expose original publication dates and primary source links", () => {
+  const html = read("en/discover/index.html");
+  const notes = [...html.matchAll(/<article class="editorial-brief news-note"[^>]*>[\s\S]*?<\/article>/g)];
+  assert.ok(notes.length > 0, "The news destination needs actual sourced notes");
+  for (const [note] of notes) {
+    const date = note.match(/<time datetime="(\d{4}-\d{2}-\d{2})">/);
+    assert.ok(date, "Each news note needs an original publication date");
+    assert.equal(new Date(date[1]).toISOString().slice(0, 10), date[1]);
+    assert.match(note, /Source archive/);
+    assert.match(note, /Source: <a href="https:\/\/(?:oysteryachts\.com|www\.nautorswan\.com)\//);
+  }
+  assert.match(html, /not newly breaking news/);
+});
