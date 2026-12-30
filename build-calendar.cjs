@@ -94,7 +94,7 @@ const cards = [...events].sort((a, b) => a.start.localeCompare(b.start) || a.nam
   const illustrationCategory = event.illustrationCategory || (event.category === "shows" ? "boat-shows" : "ocean-racing");
   const image = event.image || event.illustration || imageSlots[illustrationCategory];
   const visual = image.src;
-  const caption = image.caption ? `<p class="event-verification">${escape(image.caption)}</p>` : "";
+  const caption = event.image && image.caption ? `            <p class="event-verification">${escape(image.caption)}</p>\n` : "";
   const enquiry = `index.html?${new URLSearchParams({ subject: "Editorial or event enquiry", reference: event.name })}#contact`;
   return `        <article class="event-card" id="${escape(event.id)}" data-category="${escape(event.category)}" data-region="${escape(event.region)}" data-start="${escape(event.start)}" data-end="${escape(event.end || "")}" data-time-zone="${escape(event.timeZone)}" data-verified="${escape(event.verifiedAt)}">
           <div class="event-visual"><img src="${escape(visual)}" alt="${escape(image.alt)}" loading="lazy" decoding="async" width="640" height="360"></div>
@@ -105,8 +105,7 @@ const cards = [...events].sort((a, b) => a.start.localeCompare(b.start) || a.nam
             <h3>${escape(event.name)}</h3>
             <p class="event-location">${escape(event.location)}</p>
             <p class="event-description">${escape(event.description)}</p>
-            ${caption}
-            <p class="event-status">Status: check organiser</p>
+${caption}            <p class="event-status">Status: check organiser</p>
             <p class="event-verification">Source checked: <time datetime="${escape(event.verifiedAt)}">${escape(displayDate(event.verifiedAt))}</time><span class="event-stale" hidden> · Recheck overdue</span></p>
             ${related}
             <a class="event-link" href="${escape(event.officialUrl)}">Official event information <span aria-hidden="true">↗</span></a>

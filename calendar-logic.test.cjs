@@ -91,7 +91,7 @@ test("calendar illustration categories preserve defaults and require raster disc
   assert.equal(run().status, 0);
   const html = fs.readFileSync(path.join(dir, "calendar.html"), "utf8");
   assert.match(html, /nly-test\.jpg" alt="Generic sailing illustration"/);
-  assert.match(html, /AI illustration, not a real regatta &amp; not a competitor/);
+  assert.doesNotMatch(html, /AI illustration, not a real regatta/);
   slots.regattas.caption = "";
   save();
   const missingDisclosure = run();
@@ -132,4 +132,5 @@ test("library illustrations require local NLY assets and AI disclosures without 
   event.image = { src: "images/calendar/photo.jpg", alt: "Authorised event photo", caption: "Photo: credited photographer" };
   assert.equal(run().status, 0);
   assert.match(fs.readFileSync(path.join(dir, "calendar.html"), "utf8"), /src="images\/calendar\/photo.jpg"/);
+  assert.match(fs.readFileSync(path.join(dir, "calendar.html"), "utf8"), /Photo: credited photographer/);
 });

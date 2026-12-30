@@ -51,6 +51,8 @@ test("all pages share a text-only header identity and a single footer image disc
     assert.ok(footer.includes(`<p class="footer-disclosure">${disclosure}</p>`), `${file}: visible footer disclosure`);
     assert.equal(html.split(disclosure).length - 1, 1, `${file}: disclosure appears once`);
     assert.doesNotMatch(html, /class="image-disclosure"|>Illustrative image</, `${file}: no repetitive image label`);
+    const content = html.replace(/<footer\b[\s\S]*?<\/footer>|<head>[\s\S]*?<\/head>|<template\b[\s\S]*?<\/template>/g, "").replace(/<[^>]+>/g, " ");
+    assert.doesNotMatch(content, /AI-generated|AI artwork|AI illustration|AI yacht illustration|Illustrative (?:interior|coastal lifestyle|life aboard)/i, `${file}: image notices are footer-only`);
   }
 });
 

@@ -117,7 +117,7 @@ test("all static page image references resolve to local assets", () => {
   }
 });
 
-test("calendar category artwork matches previews and sidebars with AI disclosures", () => {
+test("calendar category artwork matches previews and sidebars without visible per-image notices", () => {
   const events = JSON.parse(fs.readFileSync(path.join(__dirname, "calendar-events.json"), "utf8"));
   const slots = JSON.parse(fs.readFileSync(path.join(__dirname, "calendar-image-slots.json"), "utf8"));
   const html = fs.readFileSync(path.join(__dirname, "calendar.html"), "utf8");
@@ -125,7 +125,7 @@ test("calendar category artwork matches previews and sidebars with AI disclosure
     const slot = event.image || event.illustration || slots[event.illustrationCategory || (event.category === "shows" ? "boat-shows" : "ocean-racing")];
     const card = html.match(new RegExp(`<article class="event-card" id="${event.id}"[\\s\\S]*?</article>`))[0];
     assert.ok(card.includes(`src="${slot.src}"`), `${event.id} uses its category artwork`);
-    assert.match(card, /AI-generated generic/);
+    assert.doesNotMatch(card.replace(/<[^>]+>/g, ""), /AI-generated/);
     assert.ok(fs.existsSync(path.join(__dirname, slot.src)));
   }
   const hub = fs.readFileSync(path.join(__dirname, "en/discover/index.html"), "utf8");
@@ -134,7 +134,7 @@ test("calendar category artwork matches previews and sidebars with AI disclosure
     assert.ok(hub.includes(`src="../../${src}"`));
     const page = fs.readFileSync(path.join(__dirname, "en/discover", article), "utf8");
     assert.ok(page.includes(`src="../../${src}"`));
-    assert.match(page, /AI-generated generic/);
+    assert.match(page, /class="footer-disclosure"/);
   }
   assert.equal(events.find(event => event.id === "admirals-cup-2027").illustrationCategory, "regattas");
 });
@@ -159,7 +159,7 @@ test("visible demonstrations are illustrated and retain their non-sale disclosur
   }
   assert.equal(sources.size, 3);
   assert.match(html, /They are not yachts offered for sale/);
-  assert.match(html, /demonstration examples with illustrative AI-generated images, not photographs of actual yachts offered/);
+  assert.match(html, /demonstration examples with illustrative images, not photographs of actual yachts offered/);
 });
 
 test("image labels are outside photographs while disclosure and category information remains", () => {

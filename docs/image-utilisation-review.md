@@ -49,7 +49,7 @@ an event's artwork whenever filters change.
 Listings retain their non-sale notice and unverified specification placeholders.
 The latest branding refinement replaces repetitive **Illustrative image** labels
 with one discreet, identical AI-image disclosure in each of the five footers.
-The sale-section notice explicitly describes illustrative AI-generated images,
+The sale-section notice explicitly describes illustrative images,
 not photographs of actual yachts offered, and card headings identify
 **Demonstration 01–03**. Our Network has no generic caption below its image.
 Calendar categories appear as elegant text in the card body, not
@@ -137,7 +137,10 @@ The subsequent branding follow-up keeps NICE LIFE white and enlarges YACHTING
 to 13 px desktop / 11 px mobile in champagne gold, without a symbol or monogram.
 Header heights remain 82/72 px. The complete blue yacht and full-width calendar
 hero are retained. Generic image labels are consolidated into all-five-footer
-disclosures; substantive calendar and editorial captions remain. The sale
+disclosures. The later footer-only refinement removes visible image-specific
+AI notices from all heroes, articles and events, while preserving informative
+caption text, accessibility descriptions and internal provenance. Actual photo
+credits and factual event information remain. The sale
 notice and demonstration headings preserve the distinction from actual offers.
 The follow-up passes 22 automated tests and 25 five-page responsive checks at
 1440, 1024, 768, 375 and 320 px, without broken images, overflow or browser errors.
