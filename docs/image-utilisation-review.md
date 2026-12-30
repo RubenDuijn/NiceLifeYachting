@@ -46,10 +46,13 @@ calendar or in either full category view. Narrow custom filters may still bring
 reused images together; stable, relevant assignments are preferable to changing
 an event's artwork whenever filters change.
 
-Listings retain their demonstration disclosures, non-sale notice and unverified
-specification placeholders. Small plain-text **Demonstration · Illustrative image**
-disclosures now sit below each photograph; Our Network also has a caption below
-its image. Calendar categories appear as elegant text in the card body, not
+Listings retain their non-sale notice and unverified specification placeholders.
+The latest branding refinement replaces repetitive **Illustrative image** labels
+with one discreet, identical AI-image disclosure in each of the five footers.
+The sale-section notice explicitly describes illustrative AI-generated images,
+not photographs of actual yachts offered, and card headings identify
+**Demonstration 01–03**. Our Network has no generic caption below its image.
+Calendar categories appear as elegant text in the card body, not
 black image badges. All 27 dark image tags/badges have been removed while keeping
 their information. Existing hero headlines and readability gradients remain
 unchanged, as do the already-external editorial captions. No yacht is offered
@@ -129,6 +132,19 @@ assigned artwork. No new public page, section or listing was introduced.
 - No commit, push, publication, deployment, DNS, hosting or paid service changes.
 
 ### Approved launch packaging — 30 December 2026
+
+The subsequent branding follow-up keeps NICE LIFE white and enlarges YACHTING
+to 13 px desktop / 11 px mobile in champagne gold, without a symbol or monogram.
+Header heights remain 82/72 px. The complete blue yacht and full-width calendar
+hero are retained. Generic image labels are consolidated into all-five-footer
+disclosures; substantive calendar and editorial captions remain. The sale
+notice and demonstration headings preserve the distinction from actual offers.
+The follow-up passes 22 automated tests and 25 five-page responsive checks at
+1440, 1024, 768, 375 and 320 px, without broken images, overflow or browser errors.
+Mobile navigation, listing/calendar filters and article/event enquiry prefill
+passed. The form remains disabled; no message was submitted. All 20 organiser
+links were reachable, with Venice verified in-browser after curl returned 403.
+Deployment settings are unchanged.
 
 The owner subsequently authorised committing and pushing the first version.
 This supersedes the earlier local-only/Git-ignored safeguards recorded below.

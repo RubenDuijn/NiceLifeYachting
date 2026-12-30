@@ -154,12 +154,12 @@ test("visible demonstrations are illustrated and retain their non-sale disclosur
     const src = image.match(/src="([^"]+)"/)[1];
     assert.ok(unbrandedSources.has(src), `Demonstrations must not use NLY-branded yachts: ${src}`);
     assert.match(image, /not a yacht offered for sale/);
-    assert.match(listing, />Illustrative image</);
-    assert.match(listing, />Demonstration</);
+    assert.match(listing, /<h3>Demonstration 0[123]<\/h3>/);
     sources.add(src);
   }
   assert.equal(sources.size, 3);
   assert.match(html, /They are not yachts offered for sale/);
+  assert.match(html, /demonstration examples with illustrative AI-generated images, not photographs of actual yachts offered/);
 });
 
 test("image labels are outside photographs while disclosure and category information remains", () => {
@@ -167,14 +167,9 @@ test("image labels are outside photographs while disclosure and category informa
   const frames = [...homepage.matchAll(/<div class="listing-image">([\s\S]*?)<\/div>/g)];
   assert.equal(frames.length, 3);
   for (const frame of frames) assert.match(frame[1].trim(), /^<img\b[^>]*>$/);
-  const disclosures = [...homepage.matchAll(/<p class="image-disclosure">([\s\S]*?)<\/p>/g)];
-  assert.equal(disclosures.length, 3);
-  for (const disclosure of disclosures) {
-    assert.match(disclosure[1], /Demonstration/);
-    assert.match(disclosure[1], /Illustrative image/);
-  }
+  assert.doesNotMatch(homepage, /class="image-disclosure"|>Illustrative image</);
   const network = homepage.match(/<figure class="network-figure reveal">([\s\S]*?)<\/figure>/)[1];
-  assert.match(network, /<\/div>\s*<figcaption class="image-disclosure">Illustrative image<\/figcaption>/);
+  assert.match(network.trim(), /^<div\b[^>]*><img\b[^>]*><\/div>$/);
   const calendar = fs.readFileSync(path.join(__dirname, "calendar.html"), "utf8");
   const cards = [...calendar.matchAll(/<article class="event-card"[^>]*>([\s\S]*?)<\/article>/g)];
   assert.ok(cards.length > 0);

@@ -39,6 +39,21 @@ test("approved contact email is visible statically on all pages while the form s
   assert.match(homepage, /The enquiry form is not yet available/);
 });
 
+test("all pages share a text-only header identity and a single footer image disclosure", () => {
+  const disclosure = "Certain images on this website are AI-generated illustrations and are used for illustrative purposes. They do not necessarily depict actual yachts, events, locations or experiences.";
+  for (const file of pages) {
+    const html = read(file);
+    const header = html.match(/<header\b[\s\S]*?<\/header>/)[0];
+    const brand = header.match(/<a class="brand"[^>]*>([\s\S]*?)<\/a>/)[1];
+    assert.equal(brand.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim(), "NICE LIFE YACHTING", `${file}: final header name`);
+    assert.doesNotMatch(brand, /<(?:img|svg)\b/, `${file}: no symbol beside the name`);
+    const footer = html.match(/<footer\b[\s\S]*?<\/footer>/)[0];
+    assert.ok(footer.includes(`<p class="footer-disclosure">${disclosure}</p>`), `${file}: visible footer disclosure`);
+    assert.equal(html.split(disclosure).length - 1, 1, `${file}: disclosure appears once`);
+    assert.doesNotMatch(html, /class="image-disclosure"|>Illustrative image</, `${file}: no repetitive image label`);
+  }
+});
+
 test("industry notes expose original publication dates and primary source links", () => {
   const html = read("en/discover/index.html");
   const notes = [...html.matchAll(/<article class="editorial-brief news-note"[^>]*>[\s\S]*?<\/article>/g)];
