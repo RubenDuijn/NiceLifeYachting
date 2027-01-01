@@ -109,7 +109,7 @@ test("already-complete images activate immediately and failed images show the fa
 });
 
 test("all static page image references resolve to local assets", () => {
-  for (const file of ["index.html", "calendar.html", "en/discover/index.html", "en/discover/boot-dusseldorf-2027.html", "en/discover/ocean-race-alicante-2027.html"]) {
+  for (const file of ["index.html", "calendar.html", "pacific-expedition.html", "pacific-milk-run.html", "expedition-san-blas.html", "expedition-galapagos.html", "expedition-marquesas.html", "en/discover/index.html", "en/discover/boot-dusseldorf-2027.html", "en/discover/ocean-race-alicante-2027.html"]) {
     const html = fs.readFileSync(path.join(__dirname, file), "utf8");
     for (const img of html.matchAll(/<img\b[^>]*\bsrc="([^"]+)"[^>]*>/g)) {
       assert.ok(fs.existsSync(path.resolve(__dirname, path.dirname(file), img[1])), `${file} has a missing image: ${img[1]}`);
