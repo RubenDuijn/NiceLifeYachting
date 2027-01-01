@@ -4,7 +4,7 @@ const fs = require("node:fs");
 const path = require("node:path");
 const vm = require("node:vm");
 
-const pages = ["index.html", "calendar.html", "pacific-expedition.html", "pacific-milk-run.html", "expedition-san-blas.html", "expedition-galapagos.html", "expedition-marquesas.html", "en/discover/index.html", "en/discover/boot-dusseldorf-2027.html", "en/discover/ocean-race-alicante-2027.html", "en/discover/finding-your-way-by-the-stars.html"];
+const pages = ["index.html", "calendar.html", "privacy.html", "pacific-expedition.html", "pacific-milk-run.html", "expedition-san-blas.html", "expedition-galapagos.html", "expedition-marquesas.html", "en/discover/index.html", "en/discover/boot-dusseldorf-2027.html", "en/discover/ocean-race-alicante-2027.html", "en/discover/finding-your-way-by-the-stars.html"];
 const read = (file) => fs.readFileSync(path.join(__dirname, file), "utf8");
 
 test("page navigation, editorial topic links and local resources resolve", () => {
@@ -39,7 +39,29 @@ test("approved contact email is visible statically on all pages while the form s
   assert.match(homepage, /The enquiry form is not yet available/);
 });
 
-test("all pages share a text-only header identity and a single footer image disclosure", () => {
+test("the privacy notice is available from every footer", () => {
+  for (const file of pages) {
+    const footer = read(file).match(/<footer\b[\s\S]*?<\/footer>/)[0];
+    const links = [...footer.matchAll(/<a\b[^>]*href="([^"]+)"[^>]*>Privacy notice<\/a>/g)];
+    assert.equal(links.length, 1, `${file}: expected one static privacy link`);
+    assert.equal(new URL(links[0][1], `https://nicelifeyachting.com/${file}`).pathname, "/privacy.html", file);
+  }
+});
+
+test("the project is presented as editorial rather than a yacht service", () => {
+  const homepage = read("index.html");
+  assert.match(homepage, /personal, non-commercial project/);
+  assert.match(homepage, /does not offer yacht sales, brokerage or charter bookings/);
+  assert.doesNotMatch(homepage, /Yachts for sale|Buying a yacht|Yacht acquisition|Charter introduction|selected international yacht opportunities/i);
+  assert.match(homepage, /<option>Editorial or event enquiry<\/option>/);
+  for (const file of ["calendar.html", "en/discover/index.html"]) {
+    const footer = read(file).match(/<footer\b[\s\S]*?<\/footer>/)[0];
+    assert.doesNotMatch(footer, /Yachts for sale|Yacht opportunities|<p>Company<\/p>/i);
+  }
+  assert.doesNotMatch(read("en/discover/index.html"), /commercial yacht introductions/i);
+});
+
+test("all pages share a text-only header identity and a footer image disclosure", () => {
   const disclosure = "Certain images on this website are AI-generated illustrations and are used for illustrative purposes. They do not necessarily depict actual yachts, events, locations or experiences.";
   for (const file of pages) {
     const html = read(file);
@@ -51,7 +73,10 @@ test("all pages share a text-only header identity and a single footer image disc
     assert.ok(footer.includes(`<p class="footer-disclosure">${disclosure}</p>`), `${file}: visible footer disclosure`);
     assert.equal(html.split(disclosure).length - 1, 1, `${file}: disclosure appears once`);
     assert.doesNotMatch(html, /class="image-disclosure"|>Illustrative image</, `${file}: no repetitive image label`);
-    const content = html.replace(/<footer\b[\s\S]*?<\/footer>|<head>[\s\S]*?<\/head>|<template\b[\s\S]*?<\/template>/g, "").replace(/<[^>]+>/g, " ");
+    const body = file === "en/discover/finding-your-way-by-the-stars.html"
+      ? html.replace(/<figcaption>[\s\S]*?<\/figcaption>/g, "")
+      : html;
+    const content = body.replace(/<footer\b[\s\S]*?<\/footer>|<head>[\s\S]*?<\/head>|<template\b[\s\S]*?<\/template>/g, "").replace(/<[^>]+>/g, " ");
     assert.doesNotMatch(content, /AI-generated|AI artwork|AI illustration|AI yacht illustration|Illustrative (?:interior|coastal lifestyle|life aboard)/i, `${file}: image notices are footer-only`);
   }
 });
@@ -121,6 +146,26 @@ test("expedition pages consistently describe the departure as a 2031–2032 targ
   assert.match(read("pacific-expedition.html"), /timing and itinerary are still to be determined/i);
 });
 
+test("homepage expedition feature links to all four stories with photo credits", () => {
+  const section = read("index.html").match(/<section class="world-under-sail section"[\s\S]*?<\/section>/)[0];
+  assert.match(section, /href="pacific-expedition\.html">Explore the expedition/);
+  assert.match(section, /Sémhur[\s\S]*creativecommons\.org\/licenses\/by-sa\/4\.0/);
+  const cards = [...section.matchAll(/<article>([\s\S]*?)<\/article>/g)];
+  assert.equal(cards.length, 3);
+  for (const [index, [file, creator, licence]] of [
+    ["pacific-milk-run.html", "Tiarescott", "creativecommons.org/licenses/by/2.0/"],
+    ["expedition-galapagos.html", "Pedro Szekely", "creativecommons.org/licenses/by-sa/2.0/"],
+    ["en/discover/finding-your-way-by-the-stars.html", "Johannes Plenio", "creativecommons.org/publicdomain/zero/1.0/"],
+  ].entries()) {
+    const card = cards[index][1];
+    assert.ok(card.includes(`href="${file}"`));
+    assert.match(card, /<img[^>]+alt="[^"]+"/);
+    assert.ok(card.includes(creator));
+    assert.ok(card.includes(licence));
+    assert.match(card, /resized and cropped/);
+  }
+});
+
 test("expedition articles cite their sources and visibly credit every photograph", () => {
   for (const file of ["pacific-milk-run.html", "expedition-san-blas.html", "expedition-galapagos.html", "expedition-marquesas.html"]) {
     const html = read(file);
@@ -166,12 +211,13 @@ test("celestial navigation article is discoverable and has consistent sharing me
 
 test("celestial navigation images load from local assets and use the sharing crop", () => {
   const html = read("en/discover/finding-your-way-by-the-stars.html");
-  const figures = [...html.matchAll(/<figure class="editorial-figure"><img ([^>]+)><\/figure>/g)];
+  const figures = [...html.matchAll(/<figure class="editorial-figure"><img ([^>]+)><figcaption>([^<]+)<\/figcaption><\/figure>/g)];
   const names = ["celestial-navigation-sextant-sight.jpg", "marine-sextant-detail.jpg", "celestial-navigation-chart-table.jpg", "ocean-horizon-nautical-twilight.jpg"];
   assert.equal(figures.length, names.length);
-  for (const [index, [, attributes]] of figures.entries()) {
+  for (const [index, [, attributes, caption]] of figures.entries()) {
     assert.ok(attributes.includes(`src="../../images/editorial/${names[index]}"`));
     assert.match(attributes, /alt="AI-generated illustration[^"]+"/);
+    assert.match(caption, /AI-generated illustration/);
     assert.ok(fs.existsSync(path.join(__dirname, "images/editorial", names[index])));
   }
   const social = "https://nicelifeyachting.com/images/editorial/celestial-navigation-social.jpg";
@@ -181,4 +227,23 @@ test("celestial navigation images load from local assets and use the sharing cro
   assert.ok(html.includes('<meta property="og:image:height" content="630">'));
   assert.ok(html.includes('<meta name="twitter:card" content="summary_large_image">'));
   assert.ok(fs.existsSync(path.join(__dirname, "images/editorial/celestial-navigation-social.jpg")));
+});
+
+test("feature heroes and new wildlife photograph have credited local assets", () => {
+  const css = read("ocean-editorial.css");
+  for (const [file, image, creator] of [
+    ["pacific-milk-run.html", "images/expedition/caribbean-anchorage.jpg", "Tiarescott"],
+    ["expedition-galapagos.html", "images/expedition/galapagos.jpg", "Pedro Szekely"],
+    ["en/discover/finding-your-way-by-the-stars.html", "images/editorial/sailboat-at-sunset.jpg", "Johannes Plenio"],
+  ]) {
+    const html = read(file);
+    assert.match(html, /class="hero-credit"/);
+    assert.ok(html.includes(creator));
+    assert.ok(css.includes(image));
+    assert.ok(fs.existsSync(path.join(__dirname, image)));
+  }
+  const galapagos = read("expedition-galapagos.html");
+  assert.match(galapagos, /galapagos-marine-iguana\.jpg/);
+  assert.match(galapagos, /E bailey/);
+  assert.ok(fs.existsSync(path.join(__dirname, "images/editorial/galapagos-marine-iguana.jpg")));
 });

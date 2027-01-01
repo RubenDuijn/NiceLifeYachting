@@ -158,8 +158,7 @@ test("visible demonstrations are illustrated and retain their non-sale disclosur
     sources.add(src);
   }
   assert.equal(sources.size, 3);
-  assert.match(html, /They are not yachts offered for sale/);
-  assert.match(html, /demonstration examples with illustrative images, not photographs of actual yachts offered/);
+  assert.match(html, /illustrations explore yacht design; they do not depict actual yachts or listings/);
 });
 
 test("image labels are outside photographs while disclosure and category information remains", () => {

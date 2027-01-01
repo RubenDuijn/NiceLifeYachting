@@ -10,6 +10,8 @@ Thumbs.db
 *.log
 node_modules/
 coverage/
+/.publication/
+/AGENTS.md
 
 # Keep visual assets local unless explicitly included in the approved launch.
 /images/*
@@ -74,3 +76,5 @@ coverage/
 !/images/editorial/celestial-navigation-chart-table.jpg
 !/images/editorial/ocean-horizon-nautical-twilight.jpg
 !/images/editorial/celestial-navigation-social.jpg
+!/images/editorial/sailboat-at-sunset.jpg
+!/images/editorial/galapagos-marine-iguana.jpg

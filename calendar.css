@@ -58,6 +58,7 @@
 @media(max-width:560px){
   .calendar-hero h1{font-size:52px}
   .calendar-filters{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .calendar-filters label:first-child{grid-column:1/-1}
   .event-grid{grid-template-columns:1fr}
   .calendar-editorial h2{font-size:46px}
 }

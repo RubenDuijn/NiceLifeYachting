@@ -1,0 +1,46 @@
+name: Prepare and publish website
+
+on:
+  workflow_dispatch:
+    inputs:
+      confirmation:
+        description: "Type PUBLISH to deploy; leave blank to build and validate only"
+        required: false
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Check generated calendar and source tests
+        run: |
+          node build-calendar.cjs --check
+          node --test calendar-logic.test.cjs image-slots.test.cjs editorial.test.cjs
+      - name: Build and verify publication artifact
+        run: |
+          node build-publication.cjs
+          node --test publication.test.cjs
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: .publication/site
+
+  deploy:
+    if: github.ref == 'refs/heads/main' && inputs.confirmation == 'PUBLISH'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

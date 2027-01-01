@@ -1,0 +1,78 @@
+.ocean-feature .article-hero {
+  position: relative;
+  min-height: 650px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 155px max(42px,calc((100% - 1150px)/2)) 115px;
+  background-color: var(--navy);
+  background-size: cover;
+  background-position: center;
+}
+.milk-feature .article-hero {
+  background-image: linear-gradient(90deg,rgba(7,24,39,.88),rgba(7,24,39,.35)),url("images/expedition/caribbean-anchorage.jpg");
+}
+.galapagos-feature .article-hero {
+  background-image: linear-gradient(90deg,rgba(7,24,39,.9),rgba(7,24,39,.3)),url("images/expedition/galapagos.jpg");
+}
+.celestial-feature .article-hero {
+  background-image: linear-gradient(90deg,rgba(7,24,39,.9),rgba(7,24,39,.3)),url("images/editorial/sailboat-at-sunset.jpg");
+  background-position: center 65%;
+}
+.ocean-feature .article-hero h1 { max-width: 760px; line-height: 1; }
+.ocean-feature .article-hero .eyebrow,.ocean-feature .article-meta { color: #ead9b9; }
+.ocean-feature .hero-credit {
+  position: absolute;
+  left: max(42px,calc((100% - 1150px)/2));
+  bottom: 20px;
+  max-width: calc(100% - 84px);
+  margin: 0;
+  padding: 5px 8px;
+  background: rgba(7,24,39,.8);
+  color: #fff;
+  font: 400 11px/1.5 var(--sans);
+}
+.ocean-feature .hero-credit a { text-decoration: underline; text-underline-offset: 2px; }
+.ocean-feature .article-layout {
+  display: block;
+  padding: 90px 0 110px;
+  background: linear-gradient(180deg,var(--ivory),var(--paper) 420px,var(--paper) 75%,var(--ivory));
+}
+.ocean-feature .article-copy { max-width: none; }
+.ocean-feature .article-copy > p,
+.ocean-feature .article-copy > h2,
+.ocean-feature .article-copy > ul,
+.ocean-feature .article-sources,
+.ocean-feature .article-aside {
+  width: min(740px,calc(100% - 40px));
+  margin-left: auto;
+  margin-right: auto;
+}
+.ocean-feature .article-copy > p:first-child { font: 500 24px/1.5 var(--serif); color: var(--navy-soft); margin-top: 0; }
+.ocean-feature .article-copy > h2 {
+  border-top: 1px solid #cbc5b7;
+  padding-top: 35px;
+  margin-top: 60px;
+  color: var(--navy);
+  font-size: clamp(36px,3.2vw,44px);
+  letter-spacing: -.03em;
+}
+.ocean-feature .editorial-figure { max-width: 1440px; margin: 55px auto; }
+.ocean-feature .editorial-figure img { width: 100%; height: clamp(340px,48vw,650px); object-fit: cover; }
+.ocean-feature .editorial-figure figcaption { padding: 0 max(20px,calc((100% - 1150px)/2)); }
+.ocean-feature .article-sources { background: var(--ivory); border-top: 1px solid var(--gold); padding: 24px 28px; }
+.ocean-feature .article-sources h2 { margin-top: 0; }
+.ocean-feature .article-sources p:last-child { margin-bottom: 0; }
+.ocean-feature .article-aside { margin-top: 55px; border-top: 3px solid var(--gold); padding: 30px; background: #102e40; color: white; }
+@media(max-width:820px) {
+  .ocean-feature .article-hero { min-height: 590px; padding: 145px 20px 115px; }
+  .galapagos-feature .article-hero { background-position: 70% center; }
+  .celestial-feature .article-hero { background-position: 65% center; }
+  .ocean-feature .article-hero h1 { font-size: clamp(48px,10vw,66px); }
+  .ocean-feature .hero-credit { left: 20px; max-width: calc(100% - 40px); }
+  .ocean-feature .article-layout { padding: 70px 0 85px; }
+  .ocean-feature .article-copy > h2 { margin-top: 45px; }
+  .ocean-feature .editorial-figure { margin: 40px auto; }
+  .ocean-feature .editorial-figure img { height: auto; }
+  .ocean-feature .article-sources { padding: 22px; }
+}
