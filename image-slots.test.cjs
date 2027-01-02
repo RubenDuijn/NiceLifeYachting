@@ -139,26 +139,27 @@ test("calendar category artwork matches previews and sidebars without visible pe
   assert.equal(events.find(event => event.id === "admirals-cup-2027").illustrationCategory, "regattas");
 });
 
-test("visible demonstrations are illustrated and retain their non-sale disclosures", () => {
+test("yacht profiles use unbranded illustrations and retain their non-sale disclosures", () => {
   const html = fs.readFileSync(path.join(__dirname, "index.html"), "utf8");
   const listings = [...html.matchAll(/<article class="listing reveal"[\s\S]*?<\/article>/g)].map(match => match[0]);
   assert.equal(listings.length, 3);
   const sources = new Set();
   const unbrandedSources = new Set([
-    "images/yachts/nly-white-motor-yacht-coastal-bay.jpeg",
-    "images/yachts/nly-dark-sailed-yacht-at-sea.jpeg",
-    "images/interiors/nly-yacht-salon-sea-view.jpeg"
+    "images/hero/nly-sailing-yacht-golden-hour.jpeg",
+    "images/destinations/nly-mediterranean-sailing-yacht.jpeg",
+    "images/yachts/nly-dark-sailed-yacht-at-sea.jpeg"
   ]);
   for (const listing of listings) {
     const image = listing.match(/<img[^>]+>/)[0];
     const src = image.match(/src="([^"]+)"/)[1];
     assert.ok(unbrandedSources.has(src), `Demonstrations must not use NLY-branded yachts: ${src}`);
     assert.match(image, /not a yacht offered for sale/);
-    assert.match(listing, /<h3>Demonstration 0[123]<\/h3>/);
+    assert.doesNotMatch(listing, /Demonstration|<dl\b/);
     sources.add(src);
   }
   assert.equal(sources.size, 3);
-  assert.match(html, /illustrations explore yacht design; they do not depict actual yachts or listings/);
+  assert.match(html, /No yacht has been selected\./);
+  assert.match(html, /They are not yacht listings or offers for sale\./);
 });
 
 test("image labels are outside photographs while disclosure and category information remains", () => {

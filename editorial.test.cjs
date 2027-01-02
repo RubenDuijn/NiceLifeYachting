@@ -143,7 +143,7 @@ test("expedition pages consistently describe the departure as a 2031–2032 targ
     assert.match(html, /target departure 2031–2032/i, `${file}: tentative departure is visible`);
     assert.doesNotMatch(html, /\b2030\b/, `${file}: no outdated expedition date`);
   }
-  assert.match(read("pacific-expedition.html"), /timing and itinerary are still to be determined/i);
+  assert.match(read("pacific-expedition.html"), /timing and final itinerary have not yet been decided/i);
 });
 
 test("homepage expedition feature links to all four stories with photo credits", () => {
@@ -227,6 +227,27 @@ test("celestial navigation images load from local assets and use the sharing cro
   assert.ok(html.includes('<meta property="og:image:height" content="630">'));
   assert.ok(html.includes('<meta name="twitter:card" content="summary_large_image">'));
   assert.ok(fs.existsSync(path.join(__dirname, "images/editorial/celestial-navigation-social.jpg")));
+});
+
+test("editorial and destination pages place a photograph behind the hero title", () => {
+  for (const [file, credited] of [
+    ["pacific-expedition.html", true],
+    ["expedition-san-blas.html", true],
+    ["expedition-marquesas.html", true],
+    ["en/discover/index.html", false],
+    ["en/discover/boot-dusseldorf-2027.html", false],
+    ["en/discover/ocean-race-alicante-2027.html", false],
+  ]) {
+    const html = read(file);
+    const hero = html.match(/<header class="article-hero article-hero-illustrated">[\s\S]*?<\/header>/)?.[0];
+    assert.ok(hero, `${file}: photographic hero`);
+    const image = hero.match(/<img class="article-hero-image" src="([^"]+)"[^>]*alt="[^"]+"/);
+    assert.ok(image, `${file}: hero image with alt text`);
+    assert.ok(fs.existsSync(path.resolve(__dirname, path.dirname(file), image[1])), `${file}: hero asset`);
+    assert.match(hero, /<h1\b/);
+    assert.match(html, /editorial\.css/);
+    if (credited) assert.match(hero, /class="hero-credit">[\s\S]*commons\.wikimedia\.org[\s\S]*creativecommons\.org/);
+  }
 });
 
 test("feature heroes and new wildlife photograph have credited local assets", () => {
